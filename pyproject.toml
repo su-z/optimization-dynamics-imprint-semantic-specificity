@@ -1,0 +1,26 @@
+[project]
+name = "contrastive-embedding-norms"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "torch==2.11.0",
+    "transformers==5.5.4",
+    "sentence-transformers==5.4.1",
+    "datasets==4.8.4",
+    "huggingface-hub==1.10.2",
+    "tokenizers==0.22.2",
+    "nltk==3.10.0",
+    "numpy==2.4.4",
+    "scipy==1.17.1",
+    "matplotlib==3.10.8",
+    "pillow==12.2.0",
+    "sentencepiece==0.2.2",
+    "protobuf==7.36.2",
+    "beir==2.2.0",
+    "ir-datasets==0.6.1",
+    "pytrec-eval-terrier==0.5.11",
+    "trec-car-tools==2.6",
+    "einops==0.8.2",
+]

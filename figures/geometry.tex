@@ -1,0 +1,101 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
+\usetikzlibrary{calc,arrows.meta}
+\begin{document}
+\tikzset{>=latex}
+\begin{tikzpicture}[
+  vect/.style={thick,-{Latex[length=2.3mm,width=1.6mm]}},
+  dott/.style={thin,dashed},
+  ang/.style={thin,<->},
+  note/.style={font=\footnotesize,inner sep=1pt},
+  callout/.style={font=\footnotesize,inner sep=1.5pt,fill=white,fill opacity=0.85,text opacity=1},
+]
+
+%%% PANEL A: Zoomed sphere %%%
+\begin{scope}[shift={(-1.0,0)}]
+  \node[note,anchor=west] at (-0.6,4.35) {\textbf{A} \quad NTK transmission at $X$};
+  \begin{scope}
+  \clip (-1.0,-0.5) rectangle (3.55,4.15);
+
+  % Sphere (clipped to upper-right)
+  \draw[thin] (0,0) circle (3.2cm);
+
+  % Define coordinates first
+  \coordinate (R) at ({3.2*cos(68)},{3.2*sin(68)});
+  \coordinate (T) at ({3.2*cos(53)},{3.2*sin(53)});
+
+  % φ arc — on sphere surface, behind vectors
+  \draw[ang] ({1.5*cos(53)},{1.5*sin(53)}) arc (53:68:1.5cm);
+  \node[note] at ({1.7*cos(60.5)},{1.7*sin(60.5)}) {$\phi$};
+
+  % TANGENT PLANE FILL — behind vectors so lines stay crisp
+  \fill[blue!5] ($(R) + 0.9*(-0.927,0.375) + 0.5*(0.774,0.633)$)
+             -- ($(R) - 0.9*(-0.927,0.375) + 0.5*(0.774,0.633)$)
+             -- ($(R) - 0.9*(-0.927,0.375) - 0.5*(0.774,0.633)$)
+             -- ($(R) + 0.9*(-0.927,0.375) - 0.5*(0.774,0.633)$) -- cycle;
+
+  % VECTORS (on top of plane fill)
+  \draw[vect] (0,0) -- (R);
+  \draw[vect] (0,0) -- (T);
+
+  % Tangent plane outline
+  \draw[thin,blue!35] ($(R) + 0.9*(-0.927,0.375) + 0.5*(0.774,0.633)$)
+                   -- ($(R) - 0.9*(-0.927,0.375) + 0.5*(0.774,0.633)$)
+                   -- ($(R) - 0.9*(-0.927,0.375) - 0.5*(0.774,0.633)$)
+                   -- ($(R) + 0.9*(-0.927,0.375) - 0.5*(0.774,0.633)$) -- cycle;
+  \node[callout,text=blue!70!black,anchor=west] at (-0.50,3.38)
+    {$T_{\hat z_t(X)}\mathbb S^{d-1}$};
+
+  % a_K — foot of perpendicular from T onto the tangent line at R
+  \coordinate (aK) at ($(R)!(T)!($(R)+(-0.927,0.375)$)$);
+  \draw[vect,red!85!black] (R) -- (aK);
+  \draw[thin,densely dotted,gray!65] (T) -- ($(T)!0.82!(aK)$);
+
+  % Origin label
+  \node[note,anchor=east] at (-0.05,-0.05) {$\mathrm{O}$};
+
+  \end{scope}
+
+  \node[callout,anchor=south] at (0.85,2.30) {$\hat{z}_t(X)$};
+  \node[callout,anchor=west] at (1.12,1.55) {$\mathcal{K}^{\!\top}\hat{z}_t(x)$};
+  \node[callout,text=red!85!black,anchor=west] at ($(aK)+(0.08,-0.05)$) {$a_K$};
+\end{scope}
+
+%%% PANEL B: Tangent hyperplane %%%
+\begin{scope}[shift={(4.2,-0.3)}]
+  \node[note,anchor=west] at (-0.95,4.65) {\textbf{B} \quad Tangent hyperplane};
+
+  \fill[blue!5] (-1.3,-0.5) -- (1.8,-0.9) -- (2.5,1.5) -- (-0.6,1.9) -- cycle;
+  \draw[thin,blue!35] (-1.3,-0.5) -- (1.8,-0.9) -- (2.5,1.5) -- (-0.6,1.9) -- cycle;
+  \node[callout,text=blue!70!black,anchor=south west] at (0.85,-0.75) {tangent hyperplane};
+
+  \coordinate (O) at (0.3,0.3);
+  \node[note] at (O) [below left] {$\mathrm{O}_T$};
+
+  \coordinate (aKp) at ($(O)+(2.0,0.6)$);
+  \draw[vect,red!85!black] (O) -- (aKp);
+  \node[callout,text=red!85!black,anchor=west] at ($(aKp)+(0.08,0)$) {$a_K$};
+
+  \def\psiDeg{50}
+  \def\aKAngle{16.7}
+  \coordinate (gp) at ($(O)+({2.0*cos(\psiDeg)},{2.0*sin(\psiDeg)})$);
+  \draw[vect,blue!80!black] (O) -- (gp);
+  \node[callout,text=blue!80!black,anchor=south] at ($(gp)+(0,0.2)$) {$-\bar{g}_t(X)$};
+
+  \draw[ang] ($(O)+({0.7*cos(\aKAngle)},{0.7*sin(\aKAngle)})$) arc (\aKAngle:\psiDeg:0.7cm);
+  \node at ($(O)+({1.0*cos(33.35)},{1.0*sin(33.35)})$) {$\psi$};
+
+  \node[note,align=center] at (0.55,-1.38)
+    {$\cos\psi$: update alignment\\
+     $\sin\phi$: concept direction alignment};
+\end{scope}
+
+%%% Zoom arrow: tangent patch in A expanded into panel B %%%
+\draw[->,thick,gray!60,shorten <=2pt,shorten >=2pt]
+  (1.15,2.95) to[out=-15,in=160] (3.60,1.55);
+\node[callout,text=gray,anchor=south] at (2.35,2.60)
+  {zoom of $T_{\hat z_t(X)}\mathbb S^{d-1}$};
+
+\end{tikzpicture}
+\end{document}

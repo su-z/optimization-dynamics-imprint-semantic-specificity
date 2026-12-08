@@ -1,0 +1,32 @@
+{
+  "clip": {
+    "id": "openai/clip-vit-base-patch32"
+  },
+  "minilm_l3": {
+    "id": "sentence-transformers/paraphrase-MiniLM-L3-v2"
+  },
+  "e5_large_v2": {
+    "id": "intfloat/e5-large-v2"
+  },
+  "sbert": {
+    "id": "sentence-transformers/all-mpnet-base-v2"
+  },
+  "bge_m3": {
+    "id": "BAAI/bge-m3"
+  },
+  "qwen3": {
+    "id": "Qwen/Qwen3-Embedding-0.6B"
+  },
+  "gte_qwen2": {
+    "id": "Alibaba-NLP/gte-Qwen2-1.5B-instruct"
+  },
+  "jina": {
+    "id": "jinaai/jina-embeddings-v3"
+  },
+  "sfr_mistral": {
+    "id": "Salesforce/SFR-Embedding-Mistral"
+  },
+  "e5_mistral_7b": {
+    "id": "intfloat/e5-mistral-7b-instruct"
+  }
+}
